@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 2 — Rail Fence Cipher (2 Rows)</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../">Back to index</a></nav>
+
+    <h2>Lab 2 — Rail Fence Cipher with Two Rows</h2>
+
+    <p><strong>Assignment:</strong> Implement a Rail Fence cipher that uses
+    exactly two rows (two rails).</p>
+
+    <section>
+      <h3>Objective</h3>
+      <p>
+        The Rail Fence cipher is a transposition cipher: the letters are not
+        replaced by other letters, they are reordered. The plaintext is
+        written downwards across a zigzag of a fixed number of rows, then
+        read off row by row to produce the ciphertext. With two rows the
+        zigzag simply alternates between the top and bottom rail, which makes
+        the pattern easy to follow by hand.
+      </p>
+    </section>
+
+    <section>
+      <h3>Algorithm</h3>
+      <p>Encryption (two rows):</p>
+      <ol>
+        <li>Write the plaintext characters alternately on row 1 and row 2:
+        even indices (0, 2, 4, …) go to row 1, odd indices to row 2.</li>
+        <li>Concatenate row 1 followed by row 2; this is the ciphertext.</li>
+      </ol>
+      <p>Decryption (two rows):</p>
+      <ol>
+        <li>Let <code>n</code> be the plaintext length. Row 1 holds
+        <code>ceil(n/2)</code> characters, row 2 holds <code>floor(n/2)</code>.</li>
+        <li>Split the ciphertext into those two parts.</li>
+        <li>Interleave them back: take one character from row 1, then one
+        from row 2, repeating, to recover the plaintext.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h3>Implementation</h3>
+      <p>The full source of the interactive demonstration
+      (<code>lab2.js</code>):</p>
+      <pre><code id="source-display"></code></pre>
+    </section>
+
+    <section>
+      <h3>Output</h3>
+      <p>A worked example (to be produced by the demonstration below):</p>
+      <pre><code>Plaintext:  WEAREDISCOVEREDFLEEATONCE
+Row 1:      WAEICVRDLETNE
+Row 2:      ERDSOEEFEAOC
+Ciphertext: WAEICVRDLETNE + ERDSOEEFEAOC
+            → WAEICVRDLETNEERDSOEEFEAOC</code></pre>
+    </section>
+
+    <section>
+      <h3>Interactive demonstration</h3>
+
+      <label for="input-text">Plaintext / ciphertext input</label>
+      <textarea id="input-text" rows="4"></textarea>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <label>
+          <input type="radio" name="mode" value="encrypt" checked>
+          Encrypt
+        </label>
+        <label>
+          <input type="radio" name="mode" value="decrypt">
+          Decrypt
+        </label>
+      </fieldset>
+
+      <button type="button" id="run">Encrypt / Decrypt</button>
+      <button type="button" id="roundtrip">Round-trip check</button>
+
+      <label for="result">Result</label>
+      <output id="result" class="output" for="input-text"></output>
+
+      <p>Row split (encryption view): <output id="rows">—</output></p>
+      <p>Round-trip status: <output id="roundtrip-status">—</output></p>
+    </section>
+
+    <section>
+      <h3>Conclusion</h3>
+      <p>
+        The two-row Rail Fence cipher rearranges characters without altering
+        them, so the letter frequencies of the plaintext are preserved in the
+        ciphertext. Because only the order changes, encryption and decryption
+        are inverse operations: interleaving the two rails in step restores
+        the original message for any input length.
+      </p>
+    </section>
+  </main>
+
+  <script src="./lab2.js" defer></script>
+</body>
+</html>

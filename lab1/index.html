@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 1 — Caesar Cipher (Bitwise)</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../">Back to index</a></nav>
+
+    <h2>Lab 1 — Caesar Cipher using Bitwise Operations</h2>
+
+    <p><strong>Assignment:</strong> Implement a Caesar cipher in which the shift
+    is derived from an eight-bit key, using bitwise operations.</p>
+
+    <section>
+      <h3>Objective</h3>
+      <p>
+        The Caesar cipher replaces each letter of the plaintext with another
+        letter a fixed number of positions down the alphabet. In this lab the
+        shift is not typed in directly: it comes from an 8-bit key, and the
+        shift is extracted from that key with bitwise operations. Working with
+        the key at the bit level shows how binary values, masks, and shifts
+        can be used to derive ordinary arithmetic quantities.
+      </p>
+    </section>
+
+    <section>
+      <h3>Algorithm</h3>
+      <ol>
+        <li>Represent the key as eight bits; the key value is the unsigned
+        integer in the range 0–255 that those bits form.</li>
+        <li>Derive the shift from the key with bitwise operations: mask the
+        low five bits of the key (<code>key &amp; 0x1F</code>), then reduce
+        the result modulo 26 so it fits the alphabet.</li>
+        <li>For encryption, add the shift to each letter's alphabet index
+        modulo 26 and convert back to a letter.</li>
+        <li>For decryption, subtract the shift modulo 26 instead.</li>
+        <li>Characters outside A–Z / a–z are left unchanged.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h3>Implementation</h3>
+      <p>The full source of the interactive demonstration
+      (<code>lab1.js</code>):</p>
+      <pre><code id="source-display"></code></pre>
+    </section>
+
+    <section>
+      <h3>Output</h3>
+      <p>A worked example (to be produced by the demonstration below):</p>
+      <pre><code>Plaintext:  HELLO
+Key:        00000101 (5)
+Ciphertext: MJQQT
+Round trip: HELLO == HELLO → OK</code></pre>
+    </section>
+
+    <section>
+      <h3>Interactive demonstration</h3>
+
+      <label for="plaintext">Plaintext / ciphertext input</label>
+      <textarea id="plaintext" rows="4"></textarea>
+
+      <fieldset>
+        <legend>Mode</legend>
+        <label>
+          <input type="radio" name="mode" value="encrypt" checked>
+          Encrypt
+        </label>
+        <label>
+          <input type="radio" name="mode" value="decrypt">
+          Decrypt
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>8-bit key</legend>
+        <div class="bits">
+          <label><input type="checkbox" class="bit" value="7"> b7 (128)</label>
+          <label><input type="checkbox" class="bit" value="6"> b6 (64)</label>
+          <label><input type="checkbox" class="bit" value="5"> b5 (32)</label>
+          <label><input type="checkbox" class="bit" value="4"> b4 (16)</label>
+          <label><input type="checkbox" class="bit" value="3"> b3 (8)</label>
+          <label><input type="checkbox" class="bit" value="2"> b2 (4)</label>
+          <label><input type="checkbox" class="bit" value="1"> b1 (2)</label>
+          <label><input type="checkbox" class="bit" value="0"> b0 (1)</label>
+        </div>
+        <p>
+          Selected bits: <output id="key-bits">00000000</output><br>
+          Binary key: <output id="key-binary">00000000</output><br>
+          Decimal value: <output id="key-decimal">0</output>
+        </p>
+      </fieldset>
+
+      <button type="button" id="run">Encrypt / Decrypt</button>
+      <button type="button" id="roundtrip">Round-trip check</button>
+
+      <label for="result">Result</label>
+      <output id="result" class="output" for="plaintext mode"></output>
+
+      <p>Round-trip status: <output id="roundtrip-status">—</output></p>
+    </section>
+
+    <section>
+      <h3>Conclusion</h3>
+      <p>
+        The demonstration derives the Caesar shift from an 8-bit key using
+        bitwise operations. Encrypting and then decrypting with the same key
+        restores the original text, confirming that addition and subtraction
+        modulo 26 are inverse operations under a fixed shift.
+      </p>
+    </section>
+  </main>
+
+  <script src="./lab1.js" defer></script>
+</body>
+</html>
