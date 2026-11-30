@@ -43,6 +43,14 @@ function runRailFence() {
   }
 }
 
+function onRailFenceModeChange() {
+  const input = document.getElementById('input-text');
+  const result = document.getElementById('result');
+  // Operate on the previous result so toggling mode reverses the operation.
+  input.value = result.textContent;
+  runRailFence();
+}
+
 function runRailFenceRoundTrip() {
   const original = document.getElementById('input-text').value;
   const encrypted = railFenceEncrypt(original).ciphertext;
@@ -57,24 +65,18 @@ function runRailFenceRoundTrip() {
   }
 }
 
-function loadRailFenceSource() {
-  const target = document.getElementById('source-display');
-  fetch('./lab2.js')
-    .then(function (response) {
-      return response.text();
-    })
-    .then(function (source) {
-      target.textContent = source;
-    })
-    .catch(function () {
-      target.textContent = '// Source unavailable: serve the site over HTTP to display it.';
-    });
-}
-
 function initLab2() {
-  document.getElementById('run').addEventListener('click', runRailFence);
+  const input = document.getElementById('input-text');
+  input.addEventListener('input', runRailFence);
+  for (const radio of document.querySelectorAll('input[name="mode"]')) {
+    radio.addEventListener('change', function () {
+      if (this.checked) {
+        onRailFenceModeChange();
+      }
+    });
+  }
   document.getElementById('roundtrip').addEventListener('click', runRailFenceRoundTrip);
-  loadRailFenceSource();
+  runRailFence();
 }
 
 if (typeof document !== 'undefined' && document.getElementById) {

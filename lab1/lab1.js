@@ -56,11 +56,19 @@ function refreshKeyDisplay() {
 }
 
 function runTransform() {
-  const text = document.getElementById('plaintext').value;
+  const input = document.getElementById('plaintext');
   const key = readKeyFromBits();
   const mode = document.querySelector('input[name="mode"]:checked').value;
-  const output = transform(text, key, mode === 'decrypt');
+  const output = transform(input.value, key, mode === 'decrypt');
   document.getElementById('result').textContent = output;
+}
+
+function onModeChange() {
+  const input = document.getElementById('plaintext');
+  const result = document.getElementById('result');
+  // Operate on the previous result so toggling mode reverses the operation.
+  input.value = result.textContent;
+  runTransform();
 }
 
 function runRoundTrip() {
@@ -78,28 +86,25 @@ function runRoundTrip() {
   }
 }
 
-function loadSourceDisplay() {
-  const target = document.getElementById('source-display');
-  fetch('./lab1.js')
-    .then(function (response) {
-      return response.text();
-    })
-    .then(function (source) {
-      target.textContent = source;
-    })
-    .catch(function () {
-      target.textContent = '// Source unavailable: serve the site over HTTP to display it.';
-    });
-}
-
 function initLab1() {
+  const input = document.getElementById('plaintext');
   for (const box of document.querySelectorAll('.bit')) {
-    box.addEventListener('change', refreshKeyDisplay);
+    box.addEventListener('change', function () {
+      refreshKeyDisplay();
+      runTransform();
+    });
   }
-  document.getElementById('run').addEventListener('click', runTransform);
+  for (const radio of document.querySelectorAll('input[name="mode"]')) {
+    radio.addEventListener('change', function () {
+      if (this.checked) {
+        onModeChange();
+      }
+    });
+  }
+  input.addEventListener('input', runTransform);
   document.getElementById('roundtrip').addEventListener('click', runRoundTrip);
   refreshKeyDisplay();
-  loadSourceDisplay();
+  runTransform();
 }
 
 if (typeof document !== 'undefined' && document.getElementById) {

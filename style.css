@@ -85,6 +85,26 @@ label {
   margin: 1rem 0 0.3rem;
 }
 
+.control-row {
+  margin: 1rem 0 0.5rem;
+}
+
+.control-label {
+  font-weight: bold;
+  margin-right: 0.6rem;
+}
+
+label.inline {
+  display: inline-block;
+  font-weight: normal;
+  margin: 0 1.25rem 0.4rem 0;
+  cursor: pointer;
+}
+
+.bits {
+  margin: 0.4rem 0 0.6rem;
+}
+
 input[type="text"],
 input[type="number"],
 textarea,

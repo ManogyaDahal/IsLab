@@ -47,9 +47,34 @@
 
     <section>
       <h3>Implementation</h3>
-      <p>The full source of the interactive demonstration
+      <p>The core encryption and decryption functions
       (<code>lab2.js</code>):</p>
-      <pre><code id="source-display"></code></pre>
+      <pre><code>function railFenceEncrypt(text) {
+  let row1 = '';
+  let row2 = '';
+  for (let i = 0; i &lt; text.length; i++) {
+    if (i % 2 === 0) {
+      row1 += text[i];
+    } else {
+      row2 += text[i];
+    }
+  }
+  return { ciphertext: row1 + row2, row1: row1, row2: row2 };
+}
+
+function railFenceDecrypt(ciphertext) {
+  const row1Length = Math.ceil(ciphertext.length / 2);
+  const row1 = ciphertext.slice(0, row1Length);
+  const row2 = ciphertext.slice(row1Length);
+  let plaintext = '';
+  for (let i = 0; i &lt; row2.length; i++) {
+    plaintext += row1[i] + row2[i];
+  }
+  if (row1.length &gt; row2.length) {
+    plaintext += row1[row1.length - 1];
+  }
+  return plaintext;
+}</code></pre>
     </section>
 
     <section>
@@ -68,19 +93,12 @@ Ciphertext: WAEICVRDLETNE + ERDSOEEFEAOC
       <label for="input-text">Plaintext / ciphertext input</label>
       <textarea id="input-text" rows="4"></textarea>
 
-      <fieldset>
-        <legend>Mode</legend>
-        <label>
-          <input type="radio" name="mode" value="encrypt" checked>
-          Encrypt
-        </label>
-        <label>
-          <input type="radio" name="mode" value="decrypt">
-          Decrypt
-        </label>
-      </fieldset>
+      <div class="control-row">
+        <span class="control-label">Mode:</span>
+        <label class="inline"><input type="radio" name="mode" value="encrypt" checked> Encrypt</label>
+        <label class="inline"><input type="radio" name="mode" value="decrypt"> Decrypt</label>
+      </div>
 
-      <button type="button" id="run">Encrypt / Decrypt</button>
       <button type="button" id="roundtrip">Round-trip check</button>
 
       <label for="result">Result</label>

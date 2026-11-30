@@ -44,9 +44,32 @@
 
     <section>
       <h3>Implementation</h3>
-      <p>The full source of the interactive demonstration
+      <p>The core encryption and decryption functions
       (<code>lab1.js</code>):</p>
-      <pre><code id="source-display"></code></pre>
+      <pre><code>function deriveShift(key) {
+  // Mask the low five bits (0–31), then fold into the alphabet range 0–25.
+  return (key &amp; 0x1f) % 26;
+}
+
+function shiftChar(ch, amount) {
+  const code = ch.charCodeAt(0);
+  if (code &gt;= 65 &amp;&amp; code &lt;= 90) {
+    return String.fromCharCode(((code - 65 + amount) % 26 + 26) % 26 + 65);
+  }
+  if (code &gt;= 97 &amp;&amp; code &lt;= 122) {
+    return String.fromCharCode(((code - 97 + amount) % 26 + 26) % 26 + 97);
+  }
+  return ch;
+}
+
+function transform(text, key, decrypt) {
+  const delta = decrypt ? -deriveShift(key) : deriveShift(key);
+  let out = '';
+  for (const ch of text) {
+    out += shiftChar(ch, delta);
+  }
+  return out;
+}</code></pre>
     </section>
 
     <section>
@@ -64,29 +87,23 @@ Round trip: HELLO == HELLO → OK</code></pre>
       <label for="plaintext">Plaintext / ciphertext input</label>
       <textarea id="plaintext" rows="4"></textarea>
 
-      <fieldset>
-        <legend>Mode</legend>
-        <label>
-          <input type="radio" name="mode" value="encrypt" checked>
-          Encrypt
-        </label>
-        <label>
-          <input type="radio" name="mode" value="decrypt">
-          Decrypt
-        </label>
-      </fieldset>
+      <div class="control-row">
+        <span class="control-label">Mode:</span>
+        <label class="inline"><input type="radio" name="mode" value="encrypt" checked> Encrypt</label>
+        <label class="inline"><input type="radio" name="mode" value="decrypt"> Decrypt</label>
+      </div>
 
       <fieldset>
         <legend>8-bit key</legend>
         <div class="bits">
-          <label><input type="checkbox" class="bit" value="7"> b7 (128)</label>
-          <label><input type="checkbox" class="bit" value="6"> b6 (64)</label>
-          <label><input type="checkbox" class="bit" value="5"> b5 (32)</label>
-          <label><input type="checkbox" class="bit" value="4"> b4 (16)</label>
-          <label><input type="checkbox" class="bit" value="3"> b3 (8)</label>
-          <label><input type="checkbox" class="bit" value="2"> b2 (4)</label>
-          <label><input type="checkbox" class="bit" value="1"> b1 (2)</label>
-          <label><input type="checkbox" class="bit" value="0"> b0 (1)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="7"> b7(128)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="6"> b6(64)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="5"> b5(32)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="4"> b4(16)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="3"> b3(8)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="2"> b2(4)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="1"> b1(2)</label>
+          <label class="inline"><input type="checkbox" class="bit" value="0"> b0(1)</label>
         </div>
         <p>
           Selected bits: <output id="key-bits">00000000</output><br>
@@ -95,7 +112,6 @@ Round trip: HELLO == HELLO → OK</code></pre>
         </p>
       </fieldset>
 
-      <button type="button" id="run">Encrypt / Decrypt</button>
       <button type="button" id="roundtrip">Round-trip check</button>
 
       <label for="result">Result</label>
